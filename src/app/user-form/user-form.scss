@@ -1,0 +1,135 @@
+$primary-color: #007ad9;
+$secondary-color: #f4f4f4;
+$text-color: #333;
+$error-color: #f44336;
+$border-color: #ccc;
+$border-radius: 4px;
+$padding: 10px;
+$margin-bottom: 20px;
+
+.user-form-container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 40px auto;
+  font-family: Arial, sans-serif;
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+// Style individual form groups
+.form-group {
+  margin-bottom: $margin-bottom;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: $text-color;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: $padding;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+    }
+
+    // Style for invalid inputs
+    &.ng-invalid.ng-touched {
+      border-color: $error-color;
+      &:focus {
+        box-shadow: 0 0 0 2px rgba($error-color, 0.2);
+      }
+    }
+  }
+
+  select {
+    appearance: none; // Removes default browser styling for select
+    // background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+  }
+
+  .validation-error {
+    color: $error-color;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+}
+
+// Style the action buttons
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px; // Space between buttons
+
+  p-button {
+    // PrimeNG button styling (adjust as needed)
+    &.p-button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: $border-radius;
+      cursor: pointer;
+    }
+
+    // Style for the primary "Save" button
+    button[type="submit"] {
+      background-color: $primary-color;
+      color: #ffffff;
+      border: 1px solid $primary-color;
+
+      &[disabled] {
+        background-color: #a0a0a0;
+        border-color: #a0a0a0;
+        cursor: not-allowed;
+      }
+    }
+
+    // Style for the secondary "Cancel" button
+    button[type="button"] {
+      background-color: $secondary-color;
+      color: $text-color;
+      border: 1px solid $border-color;
+    }
+  }
+
+  .savebtn{
+    background-color: #1a73e8 !important;
+    border: 1px solid;
+    border-radius: 5px;
+    color: white;
+    width: 7rem;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    padding-top: 1px;    
+  }
+
+  .cancelbtn{
+    background-color: #96999d !important;
+    border: 1px solid;
+    border-radius: 5px;
+    color: black;
+        width: 7rem;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    padding-top: 1px;
+      
+  }
+}

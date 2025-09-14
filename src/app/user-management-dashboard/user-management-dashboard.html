@@ -1,0 +1,44 @@
+<div class="p-card">
+  <div class="p-card-header">
+    <div class="p-d-flex p-jc-between p-ai-center">
+      <h1>User Management</h1>
+      <p-button label="Add User" class="addbtn" (click)="openUserForm()"></p-button>
+    </div>
+  </div>
+  <div class="p-card-body">
+    <ng-container *ngIf="users$ | async as users; else loadingTemplate">
+      <p-table [value]="users" showGridlines [paginator]="true" [rows]="10">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-user>
+          <tr>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <p-button icon="pi pi-pencil" styleClass="p-button-warning p-mr-2" (click)="openUserForm(user)"></p-button> &nbsp;
+              <p-button icon="pi pi-trash" styleClass="p-button-danger" (click)="deleteUser(user.id)"></p-button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </ng-container>
+    <ng-template #loadingTemplate>
+      <div *ngIf="loading" class="loading-spinner">Loading users...</div>
+    </ng-template>
+  </div>
+</div>
+
+<p-dialog [(visible)]="showDialog" appendTo ="body" [header]="isEditMode ? 'Edit User' : 'Add User'" [modal]="true">
+  <ng-container *ngIf="showDialog">
+    <app-user-form 
+      [user]="selectedUser" 
+      (onSave)="saveUser($event)" 
+      (onCancel)="showDialog = false">
+    </app-user-form>
+  </ng-container>
+</p-dialog>
